@@ -1,0 +1,51 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Conversion{% endblock title %}
+
+{% block content %}
+<div class="container text-center">
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- First: choose measurement type -->
+        <div class="form-group">
+            <legend class="border-bottom mb-4">Select measurement type:</legend>
+            {{ form|crispy }}
+            <button class="btn btn-outline-info mt-2" type="submit" name="select_measurement">
+                Select
+            </button>
+        </div>
+
+        {% if input %}
+            <!-- Second: actual conversion inputs -->
+            <fieldset class="form-group mt-4">
+                <legend class="border-bottom mb-4">Enter value and units:</legend>
+                <div class="row mb-2">
+                    {{ m_form.input|as_crispy_field }}
+                </div>
+                <div class="row mb-2">
+                    {{ m_form.measure|as_crispy_field }}
+                </div>
+                <div class="row mb-2">
+                    {{ m_form.convert_to|as_crispy_field }}
+                </div>
+            </fieldset>
+
+            <!-- Show the answer if it exists -->
+            {% if answer %}
+                <div class="alert alert-info mt-3">
+                    {{ answer }}
+                </div>
+            {% endif %}
+
+            <div class="form-group mt-3">
+                <button class="btn btn-outline-info" type="submit" name="convert">
+                    Convert
+                </button>
+            </div>
+        {% endif %}
+    </form>
+</div>
+{% endblock content %}

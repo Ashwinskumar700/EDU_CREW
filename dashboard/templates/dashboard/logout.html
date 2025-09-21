@@ -1,0 +1,15 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Logout{% endblock title %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <h2 class="mb-4">You have been logged out</h2>
+
+    <p class="lead">Thank you for visiting the Student Study Portal.</p>
+
+    <div class="mt-4">
+        <a class="btn btn-primary me-2" href="{% url 'login' %}">Log In Again</a>
+        <a class="btn btn-secondary" href="{% url 'home' %}">Return to Home</a>
+    </div>
+</div>
+{% endblock content %}
